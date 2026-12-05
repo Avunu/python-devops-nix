@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.10.1](https://github.com/Avunu/python-devops-nix/compare/v1.10.0...v1.10.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **deps:** bump the uv group in /standards with 2 updates ([#106](https://github.com/Avunu/python-devops-nix/issues/106)) ([369c492](https://github.com/Avunu/python-devops-nix/commit/369c492da615a200325ec26b9bcd0e01292edd6a))
+* **sources:** fetch a shallow clone's history from a remote that has a URL ([#102](https://github.com/Avunu/python-devops-nix/issues/102)) ([06104e9](https://github.com/Avunu/python-devops-nix/commit/06104e94a11d5cbabc1ea64a029c6f50338be581))
+
 ## [1.10.0](https://github.com/Avunu/python-devops-nix/compare/v1.9.1...v1.10.0) (2026-12-02)
 
 
