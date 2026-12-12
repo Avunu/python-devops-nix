@@ -6,7 +6,7 @@ against frappe-nix-tools 2.2.1 (`py/frappe_nix_tools/frappe_nix_tools/`, read on
 
 Revised the same day after an independent review: §13 lists each critique item and where it was resolved.
 
-`standards-core` (import `standards_core`) is a pip-installable distribution at `python-devops-nix/standards/`.
+`standards-core` (import `standards_core`) is a pip-installable distribution at `devops-nix/standards/`.
 It is a generalised **copy** of frappe-nix's app-standards engine. Every Frappe concern sits behind a `Product`
 object (§3). odoo-nix is the first product. frappe-nix moves onto the core later, in a separate coordinated
 phase. Nothing in frappe-nix changes in this round.
@@ -59,7 +59,7 @@ Terms used below:
   be byte-identical on it: every Frappe string becomes a product value with the same text (§2, "Frappe value").
   That includes what the S0 harness compares: report JSON, header lines, `profile show`, first-opt-in text and
   `--help` (§6.1). The frappe parity harness (§11.3) checks this from v1 on, outside `standards/`.
-- No reusable workflows in python-devops-nix. Only composite actions; the job graph stays in each product (A5).
+- No reusable workflows in devops-nix. Only composite actions; the job graph stays in each product (A5).
 - No tags or GitHub releases for the develop+series flow (B3 "Deferred").
 - No Nix evaluation inside `--check` (unchanged: `--check` runs no `nix`, `uv`, `npm` or `yarn`).
 
@@ -1763,7 +1763,7 @@ These are copied (§2.4). The update-branches bot rule:
 - never release-please, `autorelease:` labels or forks;
 - `expected_head_sha`, a limit per run, and dispatch on a `GITHUB_TOKEN` update.
 
-### 8.5 Composite actions (`python-devops-nix/.github/actions/`)
+### 8.5 Composite actions (`devops-nix/.github/actions/`)
 
 Every action:
 
@@ -1860,7 +1860,7 @@ build-backend = "flit_core.buildapi"
 
 [project]
 name = "standards-core"
-version = "1.3.0"                    # release-please extra-file; starts at 1.3.0 (python-devops-nix v1.2.x released)
+version = "1.3.0"                    # release-please extra-file; starts at 1.3.0 (devops-nix v1.2.x released)
 description = "Managed files, profiles, CI steps and fleet tools for product plugins"
 requires-python = ">=3.11"
 license = { text = "MIT" }
@@ -1911,21 +1911,21 @@ check = { pkgs, interpreters ? pythonLib.defaultInterpreters }:  # the core suit
   - Product *concepts* are a review matter, not a grep: the core reads no product context key (for example
     `tools_deps`; `UvLockHandler` takes a `packages` callable instead, §5.1).
 - The frappe parity harness (§11.3) names the product and so lives outside the grep's paths, in
-  `python-devops-nix/parity/frappe/`.
+  `devops-nix/parity/frappe/`.
 
 ### 10.3 How products depend on the core
 
 - **pip.** The product declares
-  `"standards-core @ git+https://github.com/<owner>/python-devops-nix@<sha>#subdirectory=standards"` in
+  `"standards-core @ git+https://github.com/<owner>/devops-nix@<sha>#subdirectory=standards"` in
   `[project].dependencies`. uv and flit accept the URL dependency inside a URL-installed product (A4). In
   development, a path source (`[tool.uv.sources] standards-core = { path = "…/standards", editable = true }`) is
   used until push (plan execution mechanics).
-- **Nix.** The product package lists `base.lib.standards.package { inherit pkgs python; rev = inputs.python-devops-nix.rev; }`
+- **Nix.** The product package lists `base.lib.standards.package { inherit pkgs python; rev = inputs.devops-nix.rev; }`
   in `dependencies`.
 - **Pins check.** The product adds `lib.standards.pins` as a `standards-core-pins` check: the lock node, the URL and
   the action `@sha` must be equal.
 - **Reachability.** "Reachable from main or a `v*` tag" needs the network, so it is the same module with
-  `--reachable https://github.com/<owner>/python-devops-nix` in the product's CI (a `git fetch` plus
+  `--reachable https://github.com/<owner>/devops-nix` in the product's CI (a `git fetch` plus
   `git merge-base --is-ancestor`), not a sandboxed check.
 - **Moving pins.** The product's `bump-base` rewrites all three, plus the dev `uv.lock`.
 
@@ -2053,13 +2053,13 @@ Every test is a `unittest.TestCase` collected by pytest. The rewrite rules:
 | `test_repo_targets.py` | `repo targets` text and JSON rows, `branches` fallback, `private`, a not-opted-in target, facts from the clone, clone directory named after the repository |
 | `test_conformance.py` | both stubs conform; a broken stub copy fails each rule of §11.4 once |
 
-**Frappe parity harness** (`python-devops-nix/parity/frappe/`, outside `standards/` so the neutrality grep does not
-see it). A script, not a flake check (python-devops-nix has no frappe-nix input, and must not: frappe-nix locks
-python-devops-nix). Given a frappe-nix checkout path, it builds the stub product with Frappe string values
+**Frappe parity harness** (`devops-nix/parity/frappe/`, outside `standards/` so the neutrality grep does not
+see it). A script, not a flake check (devops-nix has no frappe-nix input, and must not: frappe-nix locks
+devops-nix). Given a frappe-nix checkout path, it builds the stub product with Frappe string values
 (identity, markers, help texts, first-opt-in message, `url_placeholders`, `ci.arg_aliases`) and compares, on a
 fixture app, against frappe-nix-tools' own output: `sync --format json` (key order), header lines, `profile show
 --format json` (cfg key order), the first-opt-in refusal text, `repo-policy` renderings and `--help`. It runs
-from stage 3 on (§12) and in python-devops-nix CI when a frappe-nix ref is configured; S0 later takes it over.
+from stage 3 on (§12) and in devops-nix CI when a frappe-nix ref is configured; S0 later takes it over.
 
 ### 11.4 Conformance (`standards_core.testing.conformance.check(product)`)
 
@@ -2165,7 +2165,7 @@ requests the plan's milestones name ("core PR 1–4"; plan "Workstreams" and B7)
      `.github/workflows/selftest-standards.yml`.
    - `docs/library.md` (rule 6, Standards section), `docs/conventions.md` (shared exit codes and sync flags, the
      `<P>_*` names the core reads), and the release-please extra-files for `standards/`.
-   - A check that `uv tool install` works from a git URL, a path and an override (Verification, python-devops-nix).
+   - A check that `uv tool install` works from a git URL, a path and an override (Verification, devops-nix).
 10. **Retrofit of the change requests** (PR 5, §15).
     - Core: CR1 in full: `Identity.config_paths`, `Hooks.config_file`, `pyproject.config_path` through the hook
       (with `config_paths`, `config_rel`, `checkout_root`, `root_for`) and every read and write of the table

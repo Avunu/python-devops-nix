@@ -25,13 +25,13 @@ describing itself as a `standards_core.product.Product` and calling
 
 ## Depending on it
 
-- **pip / uv:** `"standards-core @ git+https://github.com/<owner>/python-devops-nix@<sha>#subdirectory=standards"`
+- **pip / uv:** `"standards-core @ git+https://github.com/<owner>/devops-nix@<sha>#subdirectory=standards"`
   in the product's `[project].dependencies`.
-- **Nix:** `python-devops-nix.lib.standards.package { inherit pkgs python; rev = inputs.python-devops-nix.rev; }`
+- **Nix:** `devops-nix.lib.standards.package { inherit pkgs python; rev = inputs.devops-nix.rev; }`
   in the product package's dependencies.
 - **Pins:** `lib.standards.pins` (the product's `standards-core-pins` check) keeps the flake input, that URL and
   the `standards-*` actions' `@<sha>` on one commit; CI adds `python -m standards_core.testing.pins --reachable
-  https://github.com/<owner>/python-devops-nix`.
+  https://github.com/<owner>/devops-nix`.
 - **CI:** the composite actions in `.github/actions/standards-*` (install, pr-policy, release-ff,
   deps-automerge, update-branches, fleet-audit).
 

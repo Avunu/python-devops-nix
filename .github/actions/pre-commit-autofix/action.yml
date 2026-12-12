@@ -27,7 +27,7 @@ description: >-
 #           with:
 #             ref: ${{ github.event.pull_request.head.sha }}
 #             persist-credentials: true # zizmor: ignore[artipacked] the push
-#         - uses: Avunu/python-devops-nix/.github/actions/pre-commit-autofix@<sha> # main (no release yet)
+#         - uses: Avunu/devops-nix/.github/actions/pre-commit-autofix@<sha> # main (no release yet)
 #           with:
 #             fixers: nix fmt
 #             dispatch: |

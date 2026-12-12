@@ -19,7 +19,7 @@ name: Dependabot auto-merge
 #       permissions:
 #         contents: write
 #         pull-requests: write
-#       uses: Avunu/python-devops-nix/.github/workflows/dependabot-auto-merge.yml@<sha> # vX.Y.Z
+#       uses: Avunu/devops-nix/.github/workflows/dependabot-auto-merge.yml@<sha> # vX.Y.Z
 #       # with:
 #       #   update-types: major minor patch other
 #       #   exclude-ecosystems: github_actions

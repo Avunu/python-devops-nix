@@ -10,7 +10,7 @@
 #   0770  a peer in the group creates its socket here too (nginx's listen
 #         socket), so the group needs write on the directory
 #
-#   sockets = python-devops-nix.lib.nixos.unixSocket {
+#   sockets = devops-nix.lib.nixos.unixSocket {
 #     inherit (cfg) user group;
 #     sockets = [
 #       { option = "services.stub-nix.web.socketPath"; path = cfg.web.socketPath; }

@@ -95,7 +95,7 @@ rec {
   check =
     {
       pkgs,
-      product ? "python-devops-nix",
+      product ? "devops-nix",
       name ? "backups",
       interpreters ? pythonLib.defaultInterpreters,
     }:

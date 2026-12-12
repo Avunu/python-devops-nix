@@ -15,7 +15,7 @@ description: >-
 #     permissions:
 #       pull-requests: write # the comment
 #     steps:
-#       - uses: Avunu/python-devops-nix/.github/actions/check-report@<sha> # main (no release yet)
+#       - uses: Avunu/devops-nix/.github/actions/check-report@<sha> # main (no release yet)
 #         with:
 #           needs: ${{ toJSON(needs) }}
 #

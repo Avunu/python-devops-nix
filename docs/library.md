@@ -1,6 +1,6 @@
 ---
 title: Library reference
-description: What python-devops-nix exports, from the secrets toolkit to the NixOS pieces, standards-core and the reusable workflow, and the rules everything in it follows.
+description: What devops-nix exports, from the secrets toolkit to the NixOS pieces, standards-core and the reusable workflow, and the rules everything in it follows.
 nav_title: Library
 order: 2
 tags: [reference, nix, lib]
@@ -142,11 +142,11 @@ Conventions: [Tests](conventions.md#tests), [Repository files](conventions.md#re
 
 ## Standards
 
-standards-core (`standards/`, import `standards_core`) is the engine a product builds its standards tools on: managed files and their sync, profiles, the CI steps, policy and the fleet tools ([standards/DESIGN.md](https://github.com/Avunu/python-devops-nix/blob/main/standards/DESIGN.md)). The product supplies everything framework-specific through one `Product` object and owns the command line (`standards_core.cli.main(PRODUCT)`). It names no product: the `lib-standards-neutral` check greps for it.
+standards-core (`standards/`, import `standards_core`) is the engine a product builds its standards tools on: managed files and their sync, profiles, the CI steps, policy and the fleet tools ([standards/DESIGN.md](https://github.com/Avunu/devops-nix/blob/main/standards/DESIGN.md)). The product supplies everything framework-specific through one `Product` object and owns the command line (`standards_core.cli.main(PRODUCT)`). It names no product: the `lib-standards-neutral` check greps for it.
 
 | Export | What it does |
 | --- | --- |
-| `lib.standards.package { pkgs, python ? pkgs.python3, rev ? null }` | standards-core as a Python package (flit, jinja2, tomlkit, packaging, pyyaml). With `rev` (a product passes `inputs.python-devops-nix.rev`), the commit is written to `standards_core/_source.json`, which `standards_core.revision()` and the version-skew row read. |
+| `lib.standards.package { pkgs, python ? pkgs.python3, rev ? null }` | standards-core as a Python package (flit, jinja2, tomlkit, packaging, pyyaml). With `rev` (a product passes `inputs.devops-nix.rev`), the commit is written to `standards_core/_source.json`, which `standards_core.revision()` and the version-skew row read. |
 | `lib.standards.pins { pkgs, src, product, owner, input ? "python-devops-nix", pyprojects ? [ ] }` | The product's `standards-core-pins` check: `src`'s `flake.lock` locks `input` at the commit its tools' `pyproject.toml` (`py/**/pyproject.toml`, or `pyprojects`) names in `standards-core @ git+https://github.com/<owner>/<input>@<sha>#subdirectory=standards`, and every `<owner>/<input>/…@<sha>` under `.github/` uses the same commit (`python -m standards_core.testing.pins`). The product's CI runs the module with `--reachable https://github.com/<owner>/<input>`, which also requires the commit on `main` or a `v*` tag. |
 | `lib.standards.conformance { pkgs, product, package, module }` | `python -m standards_core.testing.conformance <module>` with the product's package: the product meets the core's contract (its static, render and CI parts). |
 | `lib.standards.check { pkgs, interpreters ? … }` | standards-core's own suite, against its two stub products, on every interpreter a preset names. |
@@ -161,7 +161,7 @@ standards-core (`standards/`, import `standards_core`) is the engine a product b
 
 Every action names the product's command through its `cli` input, passes its inputs through `env:`, pins each `uses:` by SHA, and has a `working-directory` input where it reads the checkout (`standards-update-branches` reads none). The job graph stays in each product: these are composite actions, not reusable workflows. `.github/workflows/selftest-standards.yml` runs them on the stub product on every pull request that touches `standards/` or an action, and proves `uv tool install` of a product from a git URL, a path and an override (`standards/tests/test_install.py`).
 
-A product depends on standards-core two ways, both at one commit: `"standards-core @ git+https://github.com/<owner>/python-devops-nix@<sha>#subdirectory=standards"` in its tools' `[project].dependencies`, which `uv tool install` resolves with no Nix, and `lib.standards.package { inherit pkgs python; rev = inputs.python-devops-nix.rev; }` in its Nix package. `lib.standards.pins` keeps those and the actions' `@<sha>` equal.
+A product depends on standards-core two ways, both at one commit: `"standards-core @ git+https://github.com/<owner>/devops-nix@<sha>#subdirectory=standards"` in its tools' `[project].dependencies`, which `uv tool install` resolves with no Nix, and `lib.standards.package { inherit pkgs python; rev = inputs.devops-nix.rev; }` in its Nix package. `lib.standards.pins` keeps those and the actions' `@<sha>` equal.
 
 Conventions: [Standards](conventions.md#standards).
 

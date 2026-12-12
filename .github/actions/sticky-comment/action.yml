@@ -5,7 +5,7 @@ description: >-
 
 # A caller pins it by SHA, as the reusable workflows (docs/conventions.md, CI):
 #
-#   - uses: Avunu/python-devops-nix/.github/actions/sticky-comment@<sha> # main (no release yet)
+#   - uses: Avunu/devops-nix/.github/actions/sticky-comment@<sha> # main (no release yet)
 #     with:
 #       marker: check-report
 #       body-file: ${{ runner.temp }}/report.md

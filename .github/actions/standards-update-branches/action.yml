@@ -8,7 +8,7 @@ description: >-
 # A product's job on every push to the integration branch and on a schedule
 # (standards/DESIGN.md §8.4, §8.5), after standards-install. It reads no checkout.
 #
-#   - uses: <owner>/python-devops-nix/.github/actions/standards-update-branches@<sha> # vX.Y.Z
+#   - uses: <owner>/devops-nix/.github/actions/standards-update-branches@<sha> # vX.Y.Z
 #     with:
 #       cli: kit-nix
 #       integration: develop

@@ -5,7 +5,7 @@
 #       buildPythonPackage over standards/ (minus its tests). With `rev`, the
 #       commit it was built from is written to standards_core/_source.json,
 #       which standards_core.revision() reads for the version-skew row; a
-#       product passes rev = inputs.python-devops-nix.rev.
+#       product passes rev = inputs.devops-nix.rev.
 #   conformance { pkgs, product, package, module }
 #       a check (named after `product`) that runs
 #       `python -m standards_core.testing.conformance <module>` with the
@@ -132,7 +132,7 @@ rec {
     let
       checks = (import ./checks { inherit lib; }).mk {
         inherit pkgs;
-        product = "python-devops-nix";
+        product = "devops-nix";
       };
       run =
         attr:

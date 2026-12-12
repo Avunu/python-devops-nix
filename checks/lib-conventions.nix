@@ -264,7 +264,7 @@ let
 
   mk = checks.mk {
     inherit pkgs;
-    product = "python-devops-nix";
+    product = "devops-nix";
   };
 in
 mk.script "lib-conventions" { } ''
@@ -297,7 +297,7 @@ mk.script "lib-conventions" { } ''
       stub.variant "no-comment" "sed -i 's| # main (no release yet)$||' .github/workflows/check.yml"
     ))
     [
-      ".github/workflows/check.yml:10: Avunu/python-devops-nix/.github/workflows/dependabot-auto-merge.yml@51c31525e5a1f2ed0d3e4b8b8c0b9c9a2f0f3e11 has no trailing comment"
+      ".github/workflows/check.yml:10: Avunu/devops-nix/.github/workflows/dependabot-auto-merge.yml@51c31525e5a1f2ed0d3e4b8b8c0b9c9a2f0f3e11 has no trailing comment"
     ]
   }
   ${stub.expectFailure
@@ -352,7 +352,7 @@ mk.script "lib-conventions" { } ''
   ${stub.expectFailure
     (pins (
       stub.variant "tag-reusable-other-owner" ''
-        sed -i 's|Avunu/python-devops-nix/.github/workflows/dependabot-auto-merge.yml@51c31525e5a1f2ed0d3e4b8b8c0b9c9a2f0f3e11 # main (no release yet)|acme/tools/.github/workflows/dependabot-auto-merge.yml@v1.6.0|' .github/workflows/check.yml
+        sed -i 's|Avunu/devops-nix/.github/workflows/dependabot-auto-merge.yml@51c31525e5a1f2ed0d3e4b8b8c0b9c9a2f0f3e11 # main (no release yet)|acme/tools/.github/workflows/dependabot-auto-merge.yml@v1.6.0|' .github/workflows/check.yml
       ''
     ))
     [
@@ -367,7 +367,7 @@ mk.script "lib-conventions" { } ''
       ''
     ))
     [
-      ".github/workflows/check.yml:10: Avunu/python-devops-nix/.github/workflows/dependabot-auto-merge.yml@main is not pinned by a full commit SHA or exact release tag (vX.Y.Z)"
+      ".github/workflows/check.yml:10: Avunu/devops-nix/.github/workflows/dependabot-auto-merge.yml@main is not pinned by a full commit SHA or exact release tag (vX.Y.Z)"
       "1 action(s) not pinned"
     ]
   }

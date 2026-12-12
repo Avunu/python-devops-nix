@@ -26,7 +26,7 @@ let
     }:
     let
       unknown = lib.subtractLists (lib.attrNames baseFiles) files;
-      base = pkgs.linkFarm "python-devops-nix-shared-config" (lib.getAttrs files baseFiles);
+      base = pkgs.linkFarm "devops-nix-shared-config" (lib.getAttrs files baseFiles);
       spec = builtins.toJSON { inherit files exceptions; };
     in
     assert lib.assertMsg (unknown == [ ])

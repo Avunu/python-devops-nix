@@ -17,7 +17,7 @@ def _sha(value: object) -> str | None:
 
 
 def revision() -> str | None:
-    """The python-devops-nix commit this copy of the core was built from, or ``None``.
+    """The devops-nix commit this copy of the core was built from, or ``None``.
 
     A ``git+https://…@<sha>`` install records the commit in ``direct_url.json``; the Nix
     build writes ``_source.json`` beside this file. A path or editable install has

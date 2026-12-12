@@ -10,7 +10,7 @@ description: >-
 #     shell: bash
 #     run: nix build -L --keep-going ... 2>&1 | tee "$RUNNER_TEMP/nix.log"
 #   - if: failure()
-#     uses: Avunu/python-devops-nix/.github/actions/nix-failures@<sha> # main (no release yet)
+#     uses: Avunu/devops-nix/.github/actions/nix-failures@<sha> # main (no release yet)
 #     with:
 #       log: ${{ runner.temp }}/nix.log
 #       title: flake

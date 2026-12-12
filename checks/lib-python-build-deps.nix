@@ -6,7 +6,7 @@ let
   inherit (pkgs) lib;
   checks = self.lib.checks.mk {
     inherit pkgs;
-    product = "python-devops-nix";
+    product = "devops-nix";
   };
   fixtures = ../tests/fixtures/build-deps;
 

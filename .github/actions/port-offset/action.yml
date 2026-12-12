@@ -13,7 +13,7 @@ description: >-
 # host holds. The shell reads the variable when it starts (lib.ports.options), so the step
 # goes before the one that enters it:
 #
-#   - uses: Avunu/python-devops-nix/.github/actions/port-offset@<sha> # main (no release yet)
+#   - uses: Avunu/devops-nix/.github/actions/port-offset@<sha> # main (no release yet)
 #     with:
 #       variable: ODOO_NIX_PORT_OFFSET
 #       bases: "10000 11000 12000 13000 14000"

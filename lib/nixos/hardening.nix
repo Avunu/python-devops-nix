@@ -7,7 +7,7 @@
 #     User = cfg.user;
 #     ExecStart = ...;
 #   }
-#   // python-devops-nix.lib.nixos.hardening {
+#   // devops-nix.lib.nixos.hardening {
 #     readWritePaths = [ cfg.stateDir socketDir ];
 #     # Renders PDFs with headless Chromium (services.frappe-nix.chromium).
 #     profiles = lib.optional cfg.chromium.enable "chromium";

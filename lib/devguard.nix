@@ -43,7 +43,7 @@ rec {
       what = "lib.devguard.mkPackage";
       trees = [
         {
-          label = "the devguard core (python-devops-nix, python/devguard)";
+          label = "the devguard core (devops-nix, python/devguard)";
           path = core;
         }
         {
@@ -80,7 +80,7 @@ rec {
   check =
     {
       pkgs,
-      product ? "python-devops-nix",
+      product ? "devops-nix",
       name ? "devguard-core",
       interpreters ? pythonLib.defaultInterpreters,
     }:

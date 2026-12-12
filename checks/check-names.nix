@@ -2,6 +2,6 @@
 { pkgs, self }:
 self.lib.checks.checkNames {
   inherit pkgs;
-  product = "python-devops-nix";
+  product = "devops-nix";
   checks = self.checks.${pkgs.stdenv.hostPlatform.system};
 }

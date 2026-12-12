@@ -29,7 +29,7 @@ Guards are installed unconditionally and consult :func:`settings` at call time,
 so ``<P>_DEVGUARD_ENABLED=0`` (everything) or ``<P>_DEVGUARD_DISABLE=egress,mail``
 (named guards) gives stock behaviour for a single command.
 
-This tree is the core, shared by every product (python-devops-nix,
+This tree is the core, shared by every product (devops-nix,
 ``python/devguard``). ``lib.devguard.mkPackage`` merges it with the product's
 own tree, which supplies ``_product.py`` and the guards that patch its
 framework, and writes ``_baked.json``. See ``_product.py`` in the product for

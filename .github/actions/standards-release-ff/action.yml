@@ -9,7 +9,7 @@ description: >-
 #
 # Tags flow, once release-please tagged a release:
 #
-#   - uses: <owner>/python-devops-nix/.github/actions/standards-release-ff@<sha> # vX.Y.Z
+#   - uses: <owner>/devops-nix/.github/actions/standards-release-ff@<sha> # vX.Y.Z
 #     with:
 #       cli: kit-nix
 #       release-branch: version-16
@@ -21,7 +21,7 @@ description: >-
 # completed of its CI, from a checkout of the integration branch with the whole history
 # (`fetch-depth: 0`) and `persist-credentials: false`:
 #
-#   - uses: <owner>/python-devops-nix/.github/actions/standards-release-ff@<sha> # vX.Y.Z
+#   - uses: <owner>/devops-nix/.github/actions/standards-release-ff@<sha> # vX.Y.Z
 #     with:
 #       cli: kit-nix
 #       release-branch: "18.0"

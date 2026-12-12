@@ -9,7 +9,7 @@ description: >-
 # A product's workflow job, before any other standards-* action (standards/DESIGN.md
 # §8.5). A caller pins it by SHA, as every action:
 #
-#   - uses: <owner>/python-devops-nix/.github/actions/standards-install@<sha> # vX.Y.Z
+#   - uses: <owner>/devops-nix/.github/actions/standards-install@<sha> # vX.Y.Z
 #     with:
 #       cli: kit-nix
 #       engine-input: kit-nix
@@ -49,7 +49,7 @@ description: >-
 #       hardened: "true"
 #       source: Kit/kit-nix
 #       project: py/kit_nix_tools
-#       git-sources: <owner>/python-devops-nix
+#       git-sources: <owner>/devops-nix
 
 inputs:
   cli:

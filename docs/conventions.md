@@ -593,7 +593,7 @@ The pieces in the NixOS modules ([library](library.md#production)), adopted in f
 -   **Convention:** nixfmt-rs, through `nix fmt` and the nix-lint check (nixfmt, statix, deadnix), pinned by this repository's `lib.checks.nixLint`. The check also compares `statix.toml` with this repository's copy ([Repository files](#repository-files)). Each product registers it over its whole tree, leaving out what is not its own Nix:
 
     ```nix
-    nix-lint = python-devops-nix.lib.checks.nixLint {
+    nix-lint = devops-nix.lib.checks.nixLint {
       inherit pkgs;
       src = ./.;
       product = "odoo-nix";
@@ -631,7 +631,7 @@ The pieces in the NixOS modules ([library](library.md#production)), adopted in f
         permissions:
           contents: write # gh pr merge --auto
           pull-requests: write # gh pr merge --auto
-        uses: Avunu/python-devops-nix/.github/workflows/dependabot-auto-merge.yml@<sha> # vX.Y.Z
+        uses: Avunu/devops-nix/.github/workflows/dependabot-auto-merge.yml@<sha> # vX.Y.Z
         secrets:
           APP_ID: ${{ vars.AVUNU_CI_APP_ID || secrets.AVUNU_CI_APP_ID }}
           APP_PRIVATE_KEY: ${{ secrets.AVUNU_CI_PRIVATE_KEY }}
@@ -642,7 +642,7 @@ The pieces in the NixOS modules ([library](library.md#production)), adopted in f
           contents: write # update-branch
           pull-requests: write # update-branch
           actions: write # dispatch the required checks without the App
-        uses: Avunu/python-devops-nix/.github/workflows/dependabot-update-branches.yml@<sha> # vX.Y.Z
+        uses: Avunu/devops-nix/.github/workflows/dependabot-update-branches.yml@<sha> # vX.Y.Z
         with:
           dispatch: check.yml
         secrets:
@@ -677,7 +677,7 @@ The pieces in the NixOS modules ([library](library.md#production)), adopted in f
             with:
               ref: ${{ github.event.pull_request.head.sha }}
               persist-credentials: true # zizmor: ignore[artipacked] the action pushes
-          - uses: Avunu/python-devops-nix/.github/actions/pre-commit-autofix@<sha> # main (no release yet)
+          - uses: Avunu/devops-nix/.github/actions/pre-commit-autofix@<sha> # main (no release yet)
             with:
               fixers: nix fmt
               dispatch: |
@@ -715,7 +715,7 @@ The pieces in the NixOS modules ([library](library.md#production)), adopted in f
 -   **Check:** `lib.checks.nixLint` compares `statix.toml`, and `lib.checks.sharedConfig` the rest:
 
     ```nix
-    shared-config = python-devops-nix.lib.checks.sharedConfig {
+    shared-config = devops-nix.lib.checks.sharedConfig {
       inherit pkgs;
       src = ./.;
       product = "frappe-nix";
@@ -777,7 +777,7 @@ The pieces in the NixOS modules ([library](library.md#production)), adopted in f
       {
         # ... the product's own checks
       }
-      // python-devops-nix.lib.checks.conventions {
+      // devops-nix.lib.checks.conventions {
         inherit pkgs;
         src = ./.;
         product = "frappe-nix";
@@ -821,7 +821,7 @@ The pieces in the NixOS modules ([library](library.md#production)), adopted in f
 
 ## Standards
 
-The app standards tools: what a product's `<cli>` (`frappe-nix`, `odoo-nix`) does over the repositories built on it, from managed files to CI and the fleet. standards-core (`standards/`, [Library: Standards](library.md#standards)) is their shared engine, and its design contract is [standards/DESIGN.md](https://github.com/Avunu/python-devops-nix/blob/main/standards/DESIGN.md). Below, `<P>` is the product's `Identity.env_prefix`, which the [tool-owned variables](#tool-owned-variables) rule makes `FRAPPE_NIX` and `ODOO_NIX`.
+The app standards tools: what a product's `<cli>` (`frappe-nix`, `odoo-nix`) does over the repositories built on it, from managed files to CI and the fleet. standards-core (`standards/`, [Library: Standards](library.md#standards)) is their shared engine, and its design contract is [standards/DESIGN.md](https://github.com/Avunu/devops-nix/blob/main/standards/DESIGN.md). Below, `<P>` is the product's `Identity.env_prefix`, which the [tool-owned variables](#tool-owned-variables) rule makes `FRAPPE_NIX` and `ODOO_NIX`.
 
 ### Exit codes
 
@@ -874,7 +874,7 @@ The app standards tools: what a product's `<cli>` (`frappe-nix`, `odoo-nix`) doe
 
 ### Composite actions and pins
 
--   **Convention:** a product's standards CI jobs call the `standards-*` composite actions of this repository (install, pr-policy, release-ff, deps-automerge, update-branches, fleet-audit), pinned by SHA like any action. The job graph stays in the product. The actions' `@<sha>`, the flake input `python-devops-nix` and the tools' `standards-core @ git+https://github.com/<owner>/python-devops-nix@<sha>#subdirectory=standards` dependency name one commit, which is on `main` or a `v*` tag.
+-   **Convention:** a product's standards CI jobs call the `standards-*` composite actions of this repository (install, pr-policy, release-ff, deps-automerge, update-branches, fleet-audit), pinned by SHA like any action. The job graph stays in the product. The actions' `@<sha>`, the flake input `devops-nix` and the tools' `standards-core @ git+https://github.com/<owner>/devops-nix@<sha>#subdirectory=standards` dependency name one commit, which is on `main` or a `v*` tag.
 -   **Adopted:** odoo-nix with its tools' move onto standards-core; frappe-nix in a later phase.
 -   **Status:** partial.
 -   **Check:** `standards-core-pins` (`lib.standards.pins`) in the product's checks, and `python -m standards_core.testing.pins --reachable …` in its CI.

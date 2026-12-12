@@ -5,7 +5,7 @@
   "include-component-in-tag": false,
   "packages": {
     ".": {
-      "package-name": "python-devops-nix",
+      "package-name": "devops-nix",
       "changelog-path": "CHANGELOG.md",
       "extra-files": [
         {

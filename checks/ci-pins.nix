@@ -4,5 +4,5 @@
 self.lib.checks.ciPins {
   inherit pkgs;
   src = self;
-  product = "python-devops-nix";
+  product = "devops-nix";
 }

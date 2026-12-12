@@ -7,7 +7,7 @@ description: >-
 # An organisation's scheduled job in its profile repository, which holds the fleet list
 # (standards/DESIGN.md §7, §8.5), after standards-install:
 #
-#   - uses: <owner>/python-devops-nix/.github/actions/standards-fleet-audit@<sha> # vX.Y.Z
+#   - uses: <owner>/devops-nix/.github/actions/standards-fleet-audit@<sha> # vX.Y.Z
 #     with:
 #       cli: kit-nix
 #       env-prefix: KIT_NIX

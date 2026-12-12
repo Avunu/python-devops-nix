@@ -9,7 +9,7 @@ description: >-
 # standards-install, from a checkout of the integration branch (never the pull
 # request's: this job holds a write token):
 #
-#   - uses: <owner>/python-devops-nix/.github/actions/standards-deps-automerge@<sha> # vX.Y.Z
+#   - uses: <owner>/devops-nix/.github/actions/standards-deps-automerge@<sha> # vX.Y.Z
 #     with:
 #       cli: kit-nix
 #       integration: develop

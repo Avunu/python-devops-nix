@@ -4,7 +4,7 @@
 # composes right after uv2nix's, before the package fixes (lib.python.overrides),
 # which then apply to the wheel:
 #
-#   (python-devops-nix.lib.python.newerMacosWheels {
+#   (devops-nix.lib.python.newerMacosWheels {
 #     inherit pkgs python;
 #     inherit (pyproject-nix.lib) pypa;
 #     lockFile = workspaceRoot + "/uv.lock";

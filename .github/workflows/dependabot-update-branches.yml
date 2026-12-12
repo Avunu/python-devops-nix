@@ -28,7 +28,7 @@ name: Dependabot update branches
 #         contents: write
 #         pull-requests: write
 #         actions: write
-#       uses: Avunu/python-devops-nix/.github/workflows/dependabot-update-branches.yml@<sha> # vX.Y.Z
+#       uses: Avunu/devops-nix/.github/workflows/dependabot-update-branches.yml@<sha> # vX.Y.Z
 #       with:
 #         dispatch: check.yml
 #       secrets:

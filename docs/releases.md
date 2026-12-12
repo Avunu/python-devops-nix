@@ -1,6 +1,6 @@
 ---
 title: Releases
-description: How python-devops-nix is versioned and released, what a breaking change is, and how a product follows a release and goes back from one.
+description: How devops-nix is versioned and released, what a breaking change is, and how a product follows a release and goes back from one.
 nav_title: Releases
 order: 3
 tags: [releases, versioning, ci]
@@ -9,7 +9,7 @@ updated: 2026-12-02
 
 # Releases
 
-python-devops-nix is released with [release-please](https://github.com/googleapis/release-please), as frappe-nix and odoo-nix are. A release is a `vX.Y.Z` tag on `main`, a GitHub release, and an entry in `CHANGELOG.md`.
+devops-nix is released with [release-please](https://github.com/googleapis/release-please), as frappe-nix and odoo-nix are. A release is a `vX.Y.Z` tag on `main`, a GitHub release, and an entry in `CHANGELOG.md`.
 
 ## How a release is cut
 
@@ -24,7 +24,7 @@ The version comes from the commits merged since the last release:
 
 Dependabot's prefix follows what a bump ships ([Dependabot](conventions.md#dependabot)). The github-actions entry watches `.github/workflows` and the composite actions in `.github/actions`. Some of those pins ship: the composite actions' pins, and fetch-metadata in the reusable workflow. The rest run only in this repository's CI. An entry has one prefix, so every action bump is `fix(deps)` and cuts a patch release, even one that changes nothing for the products. That is accepted. The flake inputs and the prek hook revs reach no product, so their bumps are `chore(deps)`: each product `follows` this flake's nixpkgs and flake-parts, and its copy of `.pre-commit-config.yaml` is compared without `rev`.
 
-The products mark a major differently: their `pr-policy` refuses `!` and BREAKING CHANGE, and a major is a deliberate `Release-As: N.0.0` footer ([Commits](conventions.md#commits)). This repository keeps `!` and the footer. Sharing their `committed.toml` ([#21](https://github.com/Avunu/python-devops-nix/issues/21)) does not change that: the refusal is in each product's `pr-policy`, not in `committed.toml`, and this repository has no `pr-policy`.
+The products mark a major differently: their `pr-policy` refuses `!` and BREAKING CHANGE, and a major is a deliberate `Release-As: N.0.0` footer ([Commits](conventions.md#commits)). This repository keeps `!` and the footer. Sharing their `committed.toml` ([#21](https://github.com/Avunu/devops-nix/issues/21)) does not change that: the refusal is in each product's `pr-policy`, not in `committed.toml`, and this repository has no `pr-policy`.
 
 ## What a breaking change is
 
@@ -46,7 +46,7 @@ The release pull request is pushed with `GITHUB_TOKEN`, and a push made with it 
 
 A product pins a release, never a commit of `main`:
 
--   The flake input at the release branch. `release` carries every release, so `github:Avunu/python-devops-nix/release` locks to the latest one. A product is kept safe by its pinned `flake.lock` and by CI, not by the branch name: Dependabot's nix entry moves the lock only when a release moves the branch, and the product's checks must pass before that pull request merges, a new major included.
+-   The flake input at the release branch. `release` carries every release, so `github:Avunu/devops-nix/release` locks to the latest one. A product is kept safe by its pinned `flake.lock` and by CI, not by the branch name: Dependabot's nix entry moves the lock only when a release moves the branch, and the product's checks must pass before that pull request merges, a new major included.
 -   The reusable workflow and the actions at a tag's commit, with the version in a comment, as every other action is pinned: `@<sha> # v1.0.0`. Dependabot's github-actions entry moves both. The reusable workflow may instead name the tag itself, `@v1.0.0`, which [CI](conventions.md#ci) allows for an Avunu reusable workflow.
 
 Both products pin a release's commit, with its version in the comment ([CI](conventions.md#ci)).
@@ -68,9 +68,9 @@ The lock's `original` gains `"ref": "release"` and its `rev` stays. A later plai
 Two rulesets make GitHub enforce the promises above: nothing but a fast-forward moves `release`, and a tag never moves. They match odoo-nix's. They do not exist yet: today the only ruleset protects `main`, and until they are created the promises rest on `release.yml`, whose fast-forward refuses anything but a fast-forward, and on nobody moving a tag by hand. Only a repository administrator can create them. Create them after deleting the frozen `release-1`, because the branch ruleset forbids deleting it:
 
 ```sh
-gh api -X DELETE repos/Avunu/python-devops-nix/git/refs/heads/release-1
+gh api -X DELETE repos/Avunu/devops-nix/git/refs/heads/release-1
 
-gh api -X POST repos/Avunu/python-devops-nix/rulesets --input - <<'EOF'
+gh api -X POST repos/Avunu/devops-nix/rulesets --input - <<'EOF'
 {
   "name": "release-* (fast-forward only)",
   "target": "branch",
@@ -85,7 +85,7 @@ gh api -X POST repos/Avunu/python-devops-nix/rulesets --input - <<'EOF'
 }
 EOF
 
-gh api -X POST repos/Avunu/python-devops-nix/rulesets --input - <<'EOF'
+gh api -X POST repos/Avunu/devops-nix/rulesets --input - <<'EOF'
 {
   "name": "v* tags",
   "target": "tag",

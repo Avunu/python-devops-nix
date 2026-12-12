@@ -8,7 +8,7 @@ let
   stub = import ../tests/stub-product.nix { inherit pkgs self; };
   checks = self.lib.checks.mk {
     inherit pkgs;
-    product = "python-devops-nix";
+    product = "devops-nix";
   };
 
   fixture = ../tests/fixtures/devguard/stub_devguard;
@@ -113,7 +113,7 @@ checks.script "lib-devguard-package" { tools = [ pkgs.jq ]; } ''
   # A product file that is also the core's, at the top or nested.
   ${stub.expectFailure (mkPackage "stub_devguard" (variant "settings" "touch _settings.py")) [
     "lib.devguard.mkPackage stub_devguard: these files are in more than one tree, and one would overwrite the other:"
-    "  _settings.py, in the devguard core (python-devops-nix, python/devguard) and in the product's tree"
+    "  _settings.py, in the devguard core (devops-nix, python/devguard) and in the product's tree"
   ]}
   ${stub.expectFailure
     (mkPackage "stub_devguard" (variant "egress" "cp guards/jobs.py guards/egress.py; touch _hook.py"))

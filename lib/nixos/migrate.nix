@@ -10,7 +10,7 @@ let
   checksLib = import ../checks { inherit lib; };
 
   modules = builtins.path {
-    name = "python-devops-nix-migrate";
+    name = "devops-nix-migrate";
     path = ../../python;
     filter =
       path: _type:
@@ -28,7 +28,7 @@ rec {
   module = ../../python/migrate.py;
   inherit modules;
 
-  # The options, as `migrate = python-devops-nix.lib.nixos.migrate.options { ... };`
+  # The options, as `migrate = devops-nix.lib.nixos.migrate.options { ... };`
   # in the product's option tree. The names and defaults are the ones both
   # products shipped before this; a product adds its own beside them
   # (frappe-nix's maintenanceMode and offline, odoo-nix's full and timeout).
@@ -228,7 +228,7 @@ rec {
   check =
     {
       pkgs,
-      product ? "python-devops-nix",
+      product ? "devops-nix",
       name ? "migrate",
       interpreters ? pythonLib.defaultInterpreters,
     }:
