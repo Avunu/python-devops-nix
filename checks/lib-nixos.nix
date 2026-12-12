@@ -295,6 +295,7 @@ let
         "services.stub-nix.targets.\"bad\".web.socketPath must be an absolute path inside its own directory (e.g. /run/<name>/<socket>.sock), not directly in /run: the directory's mode is what keeps the socket private."
         "services.stub-nix.targets.\"bad\".nginx.socketPath must be an absolute path inside its own directory (e.g. /run/stub-nix/nginx.sock), not directly in /run: the directory's mode is what keeps the socket private."
         "services.stub-nix.targets.\"relative\".web.socketPath must be an absolute path inside its own directory (e.g. /run/<name>/<socket>.sock), not directly in /run: the directory's mode is what keeps the socket private."
+        "services.stub-nix.targets.\"shared\".web.socketPath must be an absolute path inside its own directory (e.g. /run/<name>/<socket>.sock), not directly in /run: the directory's mode is what keeps the socket private."
       ];
       actual = failing (
         eval {
@@ -307,6 +308,11 @@ let
             relative = {
               kind = "mariadb";
               web.socketPath = "run/web.sock";
+            };
+            # Refused as /run is: a tmpfiles rule for /var/lib would re-own that shared directory.
+            shared = {
+              kind = "mariadb";
+              web.socketPath = "/var/lib/web.sock";
             };
           };
         } { }
