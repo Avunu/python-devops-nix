@@ -375,7 +375,14 @@ rec {
       name,
     }:
     let
-      lockName = if lockFile == target.lockFile then target.lockName else baseNameOf (toString lockFile);
+      # The name of a file in the store (a source checked out as a store
+      # path) keeps that path as string context; the context is dropped here,
+      # because the file itself is still referenced by `cp ${lockFile}`.
+      lockName =
+        if lockFile == target.lockFile then
+          target.lockName
+        else
+          builtins.unsafeDiscardStringContext (baseNameOf (toString lockFile));
       optional =
         dir: f:
         lib.optionalString (builtins.pathExists (target.src + "/${dir}${f}")) ''
@@ -427,7 +434,8 @@ rec {
         null
     else
       let
-        kind = lockfiles.${baseNameOf (toString lockFile)} or target.manager;
+        kind =
+          lockfiles.${builtins.unsafeDiscardStringContext (baseNameOf (toString lockFile))} or target.manager;
         manager = managerPackage {
           inherit
             pkgs

@@ -334,6 +334,27 @@ let
 
   wsModules = built.pnpm-workspace.nodeModules;
 
+  # A source that is a store path, as a CI checkout reaches the build: the
+  # lock's name then carries that path as string context, which must not
+  # reach the derivation (lib/node/default.nix, lockName and kind).
+  storeSrc = builtins.path {
+    path = fixtures + "/pnpm";
+    name = "node-pnpm-store-src";
+  };
+  storeModules = node.modules {
+    inherit
+      pkgs
+      label
+      nodejs
+      pnpm2nix
+      ;
+    target = node.detect {
+      src = storeSrc;
+      inherit label;
+      key = "pnpm-store-path";
+    };
+  };
+
   yarnLockCheck = import ./yarn-lock.nix {
     inherit pkgs checks;
     yl = node.yarnLock;
@@ -382,6 +403,8 @@ checks.script name { tools = [ pkgs.findutils ]; } ''
       "$([ -e ${wsModules}/types/node_modules/is-number/package.json ] && echo yes)"
     eq "…and the member's code is in the built tree, not the store's node_modules" "yes" \
       "$([ -f ${built.pnpm-workspace}/types/index.js ] && echo yes)"
+    eq "a pnpm source that is a store path: its node_modules derivation evaluates" "yes" \
+      "$([ -n '${storeModules}' ] && echo yes)"
 
     echo "── yarn.lock ─────────────────────────────────────────────────"
     cat ${yarnLockCheck}
