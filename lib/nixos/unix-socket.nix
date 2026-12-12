@@ -25,14 +25,42 @@
 let
   unset = path: path == null || path == "";
 
-  # Whether `path` is absolute and not directly in / or /run.
-  valid =
-    path:
-    lib.hasPrefix "/" path
-    && !lib.elem (dirOf path) [
-      "/"
-      "/run"
-    ];
+  # Directories that hold other things. A socket straight in one of them would make its tmpfiles
+  # rule re-own that directory on every switch (`d` adjusts the owner and mode of an existing one),
+  # which would take it from whatever service it belongs to. This is not every such directory: a
+  # directory of another service under /run (such as /run/postgresql) is still the caller's to avoid.
+  shared = [
+    "/"
+    "/boot"
+    "/dev"
+    "/etc"
+    "/home"
+    "/nix"
+    "/opt"
+    "/proc"
+    "/root"
+    "/run"
+    "/run/dbus"
+    "/run/lock"
+    "/run/log"
+    "/run/systemd"
+    "/run/user"
+    "/run/wrappers"
+    "/srv"
+    "/sys"
+    "/tmp"
+    "/usr"
+    "/var"
+    "/var/cache"
+    "/var/lib"
+    "/var/log"
+    "/var/run"
+    "/var/spool"
+    "/var/tmp"
+  ];
+
+  # Whether `path` is absolute and not straight in a shared directory.
+  valid = path: lib.hasPrefix "/" path && !lib.elem (dirOf path) shared;
 
   # The assertion for one socket path option; an unset path ("" or null, how
   # both products spell "no socket") passes.
@@ -48,6 +76,8 @@ let
     }:
     {
       assertion = unset path || valid path;
+      # The message names /run only, as it always has: products pin its text, and a shared
+      # directory is refused the same way.
       message =
         "${option} must be an absolute path inside its own directory (e.g. ${example}),"
         + " not directly in /run: the directory's mode is what keeps the socket private.";
